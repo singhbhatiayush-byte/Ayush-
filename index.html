@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kshatriya OS - Command Center for disciplined execution and purposeful living">
+    <meta name="theme-color" content="#0a0a0b">
+    <title>Kshatriya OS | Command Center</title>
+    
+    <style>
+        /* CSS Reset & Custom Properties */
+        :root {
+            --bg: #0a0a0b;
+            --accent: #ff4d00;
+            --accent-hover: #ff6b2e;
+            --text: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --card-bg: #16161a;
+            --card-border: #2a2a2f;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Accessibility: Skip to content link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--accent);
+            color: var(--bg);
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(16, 16, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color var(--transition);
+            font-weight: 500;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: var(--accent);
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            flex: 1;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .header-logo {
+            width: 100px;
+            height: 100px;
+            fill: var(--accent);
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 0, 0.4));
+            transition: transform var(--transition);
+        }
+
+        .header-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .status-bar {
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--accent);
+            display: inline-block;
+            margin-bottom: 3rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-bottom: 3rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            border: 1px solid var(--card-border);
+            border-left: 5px solid var(--accent);
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 77, 0, 0.1), transparent);
+            transition: left var(--transition);
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: #1c1c22;
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(255, 77, 0, 0.15);
+        }
+
+        .card:focus-within {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .card h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .card-action {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .card-action:hover,
+        .card-action:focus {
+            background: var(--accent-hover);
+            transform: translateX(5px);
+            outline: 2px solid var(--accent-hover);
+            outline-offset: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(16, 16, 26, 0.95);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 77, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 77, 0, 0);
+            }
+        }
+
+        @keyframes blink {
+            0%, 49%, 100% {
+                opacity: 1;
+            }
+            50%, 99% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .header {
+                margin-bottom: 2rem;
+            }
+
+            .header-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .status-bar {
+                font-size: 0.85rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Dark mode preference (already set as default, but respecting system preference) */
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f5f5f5;
+                --card-bg: #ffffff;
+                --text: #222222;
+                --text-muted: #666666;
+                --card-border: #e0e0e0;
+            }
+        }
+
+        /* Reduced motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Accessibility: Skip to main content -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <div class="logo">Kshatriya OS</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main" class="container">
+        <header class="header">
+            <svg class="header-logo" viewBox="0 0 24 24" aria-hidden="true" role="img">
+                <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+            </svg>
+
+            <h1>Kshatriya OS</h1>
+            <p class="tagline">Command Center for Disciplined Execution</p>
+
+            <div class="status-bar" role="status" aria-live="polite">
+                <span class="status-indicator"></span>
+                SYSTEM STATUS: OPTIMIZED | FOCUS: 100%
+            </div>
+        </header>
+
+        <section class="grid" aria-label="Core Features">
+            <!-- Dharma Card -->
+            <article class="card" tabindex="0">
+                <h3>Dharma</h3>
+                <p>Aligning daily execution with long-term purpose. Transform chaos into order through intentional action and moral integrity.</p>
+                <a href="#dharma" class="card-action">Learn More</a>
+            </article>
+
+            <!-- Shakti Card -->
+            <article class="card" tabindex="0">
+                <h3>Shakti</h3>
+                <p>Physical and mental fortitude. Building the vessel for greatness through discipline, training, and unwavering commitment.</p>
+                <a href="#shakti" class="card-action">Learn More</a>
+            </article>
+
+            <!-- Ekagrata Card -->
+            <article class="card" tabindex="0">
+                <h3>Ekagrata</h3>
+                <p>Single-pointed focus. Eliminating digital noise and distractions to channel energy toward what truly matters.</p>
+                <a href="#ekagrata" class="card-action">Learn More</a>
+            </article>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="#github">GitHub</a>
+                <a href="#twitter">Twitter</a>
+            </div>
+            <p>&copy; 2026 Kshatriya Core | Built for the Disciplined Mind</p>
+        </div>
+    </footer>
+
+</body>
+</html>
